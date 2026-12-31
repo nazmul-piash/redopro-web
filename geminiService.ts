@@ -1,8 +1,14 @@
 import { GoogleGenAI, Type, GenerateContentResponse } from "@google/genai";
 import { GroundingResult } from "./types";
 
+// Temporarily deactivate Gemini API activity for the prototype web page
+export const AI_API_ENABLED = false;
+
 // Safe initialization
 const getAIClient = () => {
+  if (!AI_API_ENABLED) {
+    return null;
+  }
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey || apiKey === "undefined") {
     return null;
@@ -22,7 +28,7 @@ export interface ClassificationResult {
  */
 export const classifyEWaste = async (base64Image: string): Promise<ClassificationResult> => {
   const ai = getAIClient();
-  if (!ai) throw new Error("API Key not configured. Please check your environment.");
+  if (!ai) throw new Error("AI scanning is temporarily disabled in this prototype.");
 
   try {
     const response: GenerateContentResponse = await ai.models.generateContent({
@@ -69,7 +75,12 @@ export const classifyEWaste = async (base64Image: string): Promise<Classificatio
  */
 export const findRecyclingCenters = async (query: string, lat?: number, lng?: number): Promise<GroundingResult> => {
   const ai = getAIClient();
-  if (!ai) throw new Error("API Key not configured.");
+  if (!ai) {
+    return {
+      text: "Recycling center AI search is temporarily disabled in this prototype.",
+      links: [],
+    };
+  }
 
   try {
     const response = await ai.models.generateContent({

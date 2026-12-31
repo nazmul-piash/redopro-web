@@ -5,36 +5,9 @@ import { LandingPage } from './components/LandingPage';
 import { UserDashboard, CollectorDashboard } from './components/Dashboards';
 import { SurveyPopupModal } from './components/SurveyPopupModal';
 import { SurveyPage } from './components/SurveyPage';
-import { LogOut, Shield, Info, ClipboardList } from 'lucide-react';
+import { LogOut, ClipboardList } from 'lucide-react';
 
-const ConfigCheck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const apiKey = process.env.GEMINI_API_KEY;
-  
-  if (!apiKey || apiKey === 'TODO_KEYHERE') {
-    return (
-      <div className="min-h-screen bg-zinc-50 flex items-center justify-center p-6 text-zinc-900 font-sans">
-        <div className="max-w-md w-full bg-white rounded-[32px] p-8 shadow-xl border border-zinc-100 text-center space-y-6">
-          <div className="w-16 h-16 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mx-auto">
-            <Shield className="w-8 h-8" />
-          </div>
-          <h2 className="text-2xl font-black text-zinc-900 tracking-tight">Configuration Required</h2>
-          <p className="text-zinc-500 text-sm leading-relaxed">
-            The Gemini API key is missing. Please add it to your <code className="bg-zinc-100 px-2 py-1 rounded text-emerald-600 font-mono">.env</code> file as <code className="bg-zinc-100 px-2 py-1 rounded text-emerald-600 font-mono">GEMINI_API_KEY</code>.
-          </p>
-          <div className="bg-zinc-50 p-4 rounded-2xl text-left border border-zinc-100">
-            <div className="flex items-center gap-2 mb-2">
-              <Info className="w-4 h-4 text-zinc-400" />
-              <span className="text-[10px] font-black text-zinc-400 uppercase tracking-widest">Example .env</span>
-            </div>
-            <code className="text-xs font-mono text-zinc-600 block">GEMINI_API_KEY=your_api_key_here</code>
-          </div>
-        </div>
-      </div>
-    );
-  }
-  
-  return <>{children}</>;
-};
+// API key check temporarily disabled for the prototype web page.
 
 const MainApp: React.FC = () => {
   const { currentUser, logout } = useApp();
@@ -133,11 +106,9 @@ const MainApp: React.FC = () => {
 
 const App: React.FC = () => {
   return (
-    <ConfigCheck>
-      <AppProvider>
-        <MainApp />
-      </AppProvider>
-    </ConfigCheck>
+    <AppProvider>
+      <MainApp />
+    </AppProvider>
   );
 };
 
