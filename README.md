@@ -1,6 +1,6 @@
-# Peace Tree: E-Waste Reuse & Recycling
+# Peace Seeds: E-Waste Reuse & Recycling
 
-Peace Tree is a prototype platform and mobile application designed to support electronic waste reuse, recycling, and optimized logistics.
+Peace Seeds is a prototype platform and mobile application designed to support electronic waste reuse, recycling, and optimized logistics.
 
 ## 📱 Mobile Deployment.
 This project is built using **React**, **TypeScript**, and **Vite**, and is wrapped into a native mobile application using **Capacitor**. To install this on a physical device, please refer to the following documentation:

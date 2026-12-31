@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { Role } from '../types';
 import { useApp } from '../store';
 import { LogIn, User, ShieldCheck, Truck, ArrowLeft } from 'lucide-react';
+import { PeaceSeedsLogo } from './PeaceSeedsLogo';
 
 interface AuthProps {
   onBack: () => void;
@@ -35,10 +36,8 @@ export const Auth: React.FC<AuthProps> = ({ onBack }) => {
         </button>
 
         <div className="flex flex-col items-center mb-10 mt-4">
-          <div className="w-20 h-20 bg-emerald-600 rounded-[24px] flex items-center justify-center text-white font-black text-4xl shadow-xl shadow-emerald-200 rotate-[-6deg] mb-6">
-            P
-          </div>
-          <h1 className="text-3xl font-black text-zinc-900 tracking-tighter">Peace Tree</h1>
+          <PeaceSeedsLogo className="w-20 h-20 rounded-[24px] shadow-xl shadow-emerald-200 rotate-[-6deg] mb-6" iconClassName="w-11 h-11" />
+          <h1 className="text-3xl font-black text-zinc-900 tracking-tighter">Peace Seeds</h1>
           <p className="text-zinc-400 font-medium text-sm mt-2">The Future of E-Waste Management</p>
         </div>
 

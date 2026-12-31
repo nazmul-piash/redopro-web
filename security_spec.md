@@ -1,4 +1,4 @@
-# Security Specification — Peace Tree Survey (`surveyResponses`)
+# Security Specification — Peace Seeds Survey (`surveyResponses`)
 
 ## 1. Data Invariants
 1. **Strict Anonymity (PII Isolation):** Survey submissions MUST NOT contain names, emails, addresses, phone numbers, or arbitrary shadow fields. Only the exact 37 documented questionnaire fields are permitted.

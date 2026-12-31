@@ -11,12 +11,12 @@ import {
   Printer,
   Send,
   ShieldCheck,
-  TreePine,
   AlertCircle,
   Loader2,
   LayoutList,
   BookOpen,
 } from 'lucide-react';
+import { PeaceSeedsLogo } from './PeaceSeedsLogo';
 import {
   collection,
   addDoc,
@@ -475,7 +475,7 @@ export const SurveyPage: React.FC<SurveyPageProps> = ({ onBack, onComplete }) =>
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `peace-tree-survey-responses-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `peace-seeds-survey-responses-${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -491,10 +491,8 @@ export const SurveyPage: React.FC<SurveyPageProps> = ({ onBack, onComplete }) =>
         <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-zinc-200 px-4 sm:px-8 py-3.5">
           <div className="max-w-4xl mx-auto flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
-                <TreePine className="w-4 h-4" />
-              </div>
-              <span className="font-black text-lg tracking-tight">Peace Tree</span>
+              <PeaceSeedsLogo className="w-8 h-8 rounded-lg" iconClassName="w-5 h-5" />
+              <span className="font-black text-lg tracking-tight">Peace Seeds</span>
             </div>
             <button
               type="button"
@@ -502,7 +500,7 @@ export const SurveyPage: React.FC<SurveyPageProps> = ({ onBack, onComplete }) =>
               className="text-sm font-semibold text-zinc-600 hover:text-emerald-700 inline-flex items-center gap-1.5"
             >
               <ArrowLeft className="w-4 h-4" />
-              Back to Website
+              Back to Home
             </button>
           </div>
         </header>
@@ -513,12 +511,12 @@ export const SurveyPage: React.FC<SurveyPageProps> = ({ onBack, onComplete }) =>
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <h1 className="text-3xl font-black tracking-tight text-zinc-900">
-              Thank you for your participation.
+              Thank you!
             </h1>
             <p className="text-sm text-zinc-600 leading-relaxed">
-              Your anonymous response has been securely recorded in the Peace Tree research
-              database for the Master&apos;s thesis study at Rhine-Waal University of Applied
-              Sciences.
+              Thank you for your participation. Your anonymous response has been securely recorded
+              in the Peace Seeds research database for the Master&apos;s thesis study at Rhine-Waal
+              University of Applied Sciences.
             </p>
             <div className="bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-xs text-zinc-500">
               Submission Reference:{' '}
@@ -530,7 +528,7 @@ export const SurveyPage: React.FC<SurveyPageProps> = ({ onBack, onComplete }) =>
                 onClick={onBack}
                 className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm transition-colors"
               >
-                Explore Peace Tree Prototype
+                Back to Home
               </button>
               <a
                 href={SURVEY_PDF_PATH}
@@ -560,20 +558,18 @@ export const SurveyPage: React.FC<SurveyPageProps> = ({ onBack, onComplete }) =>
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-600 hover:text-emerald-700 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span className="hidden sm:inline">Back to Peace Tree</span>
+              <span className="hidden sm:inline">Back to Peace Seeds</span>
               <span className="sm:hidden">Back</span>
             </button>
             <div className="h-5 w-px bg-zinc-200" />
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 bg-emerald-600 text-white rounded-lg flex items-center justify-center">
-                <TreePine className="w-4 h-4" />
-              </div>
-              <span className="font-black text-base tracking-tight">Peace Tree</span>
+              <PeaceSeedsLogo className="w-7 h-7 rounded-lg" iconClassName="w-4 h-4" />
+              <span className="font-black text-base tracking-tight">Peace Seeds</span>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Mode Switch: Guided Peace Tree style vs Original PDF look */}
+            {/* Mode Switch: Guided Peace Seeds style vs Original PDF look */}
             <div className="inline-flex bg-zinc-100 p-1 rounded-xl border border-zinc-200">
               <button
                 type="button"
@@ -825,7 +821,7 @@ export const SurveyPage: React.FC<SurveyPageProps> = ({ onBack, onComplete }) =>
                 <div className="border border-amber-400 bg-amber-50 p-4 text-[13px] text-amber-900 rounded">
                   Thank you for your interest. This survey only collects responses from consenting
                   adults living in North Rhine-Westphalia (NRW), Germany. You may change your
-                  selection above or return to the Peace Tree website.
+                  selection above or return to the Peace Seeds website.
                 </div>
               )}
 
@@ -1555,14 +1551,14 @@ export const SurveyPage: React.FC<SurveyPageProps> = ({ onBack, onComplete }) =>
                     <p className="text-sm leading-relaxed">
                       This study is limited to consenting adults currently living in North
                       Rhine-Westphalia (NRW), Germany. You can update your response above or return
-                      to Peace Tree.
+                      to Peace Seeds.
                     </p>
                     <button
                       type="button"
                       onClick={onBack}
                       className="mt-2 px-4 py-2 bg-zinc-900 text-white rounded-xl text-xs font-bold"
                     >
-                      Return to Peace Tree
+                      Back to Home
                     </button>
                   </div>
                 ) : (

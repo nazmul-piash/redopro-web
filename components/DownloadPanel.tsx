@@ -31,7 +31,7 @@ export const DownloadPanel: React.FC<Props> = ({ onClose }) => {
       <div className="bg-white w-full max-w-lg rounded-t-[32px] sm:rounded-[32px] overflow-hidden shadow-2xl animate-in slide-in-from-bottom duration-500">
         <div className="p-6 border-b border-zinc-100 flex justify-between items-center bg-zinc-50">
           <h2 className="text-xl font-black text-zinc-900 tracking-tighter flex items-baseline gap-1">
-            Get Peace <span className="text-xs font-bold opacity-40">Tree</span>
+            Get Peace <span className="text-xs font-bold opacity-40">Seeds</span>
           </h2>
           <button onClick={onClose} className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-zinc-400 shadow-sm active:scale-90 transition-all">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -57,7 +57,7 @@ export const DownloadPanel: React.FC<Props> = ({ onClose }) => {
 
           <h3 className="text-lg font-black text-zinc-800 mb-2">Scan with Camera</h3>
           <p className="text-sm text-zinc-500 font-medium mb-4 max-w-[280px]">
-            Scan to open <b>Peace <small className="text-sm font-bold opacity-60">Tree</small></b> on your phone.
+            Scan to open <b>Peace <small className="text-sm font-bold opacity-60">Seeds</small></b> on your phone.
           </p>
 
           {/* URL Debug/Verify area */}

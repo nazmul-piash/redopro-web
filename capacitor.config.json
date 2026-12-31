@@ -1,6 +1,6 @@
 {
-  "appId": "com.peacetree.app",
-  "appName": "Peace Tree",
+  "appId": "com.peaceseeds.app",
+  "appName": "Peace Seeds",
   "webDir": "dist",
   "bundledWebRuntime": false,
   "server": {

@@ -68,7 +68,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ onAccept
           <div className="space-y-2">
             <h3 className="text-sm font-black text-zinc-900 uppercase tracking-wide">Data Collection & Storage</h3>
             <p className="text-sm text-zinc-600 leading-relaxed">
-              Peace Tree collects data to optimize e-waste recycling and logistics. This data is securely stored on our internal servers. 
+              Peace Seeds collects data to optimize e-waste recycling and logistics. This data is securely stored on our internal servers. 
               <span className="font-bold text-emerald-700 block mt-1">Your data stays within the system.</span>
             </p>
           </div>

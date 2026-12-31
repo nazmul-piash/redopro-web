@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { TreePine, ClipboardList, ArrowRight, X, Clock, ShieldCheck, FileText } from 'lucide-react';
+import { ClipboardList, ArrowRight, X, Clock, ShieldCheck, FileText } from 'lucide-react';
 import { SURVEY_PDF_PATH } from '../surveyData';
+import { PeaceSeedsLogo } from './PeaceSeedsLogo';
 
 interface SurveyPopupModalProps {
   isOpen: boolean;
@@ -41,14 +42,12 @@ export const SurveyPopupModal: React.FC<SurveyPopupModalProps> = ({
 
         <div className="bg-emerald-50/70 border-b border-emerald-100 px-6 sm:px-8 pt-7 pb-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-200">
-              <TreePine className="w-6 h-6" />
-            </div>
+            <PeaceSeedsLogo className="w-11 h-11 rounded-2xl shadow-md shadow-emerald-200" iconClassName="w-6 h-6" />
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700">
                 Prototype in Development
               </p>
-              <p className="text-sm font-black text-zinc-900 tracking-tight">Peace Tree</p>
+              <p className="text-sm font-black text-zinc-900 tracking-tight">Peace Seeds</p>
             </div>
           </div>
           <h2
@@ -61,7 +60,7 @@ export const SurveyPopupModal: React.FC<SurveyPopupModalProps> = ({
 
         <div className="px-6 sm:px-8 py-6 space-y-5">
           <p className="text-sm text-zinc-600 leading-relaxed">
-            <strong>Peace Tree</strong> is an early prototype currently in development as part of
+            <strong>Peace Seeds</strong> is an early prototype currently in development as part of
             Master&apos;s thesis research at{' '}
             <span className="text-zinc-900 font-semibold">
               Rhine-Waal University of Applied Sciences

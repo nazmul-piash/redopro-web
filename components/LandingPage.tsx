@@ -7,6 +7,7 @@ import {
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { db, OperationType, handleFirestoreError } from '../firebase';
 import { useApp } from '../store';
+import { PeaceSeedsLogo } from './PeaceSeedsLogo';
 
 interface LandingPageProps {
   onOpenSurvey?: () => void;
@@ -97,8 +98,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenSurvey }) => {
       {/* Poshmark-style Header */}
       <nav className="fixed top-0 w-full z-50 bg-white border-b border-zinc-100 px-4 md:px-8 py-3 flex items-center gap-4 md:gap-8">
         <div className="flex items-center gap-2 flex-shrink-0 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-          <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-black">P</div>
-          <span className="font-black text-xl tracking-tighter hidden sm:block">Peace Tree</span>
+          <PeaceSeedsLogo className="w-8 h-8 rounded-lg" iconClassName="w-5 h-5" />
+          <span className="font-black text-xl tracking-tighter hidden sm:block">Peace Seeds</span>
         </div>
 
         <div className="flex-1 max-w-2xl relative">
@@ -279,7 +280,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenSurvey }) => {
               REUSE.
             </h2>
             <p className="text-xl text-zinc-500 font-medium mb-12 leading-relaxed">
-              Peace Tree is an early prototype helping people pass on used or broken electronics for tokens instead of cash—reducing waste and supporting local reuse and recycling.
+              Peace Seeds is an early prototype helping people pass on used or broken electronics for tokens instead of cash—reducing waste and supporting local reuse and recycling.
             </p>
             <div className="grid grid-cols-2 gap-8">
               <div>
@@ -313,7 +314,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenSurvey }) => {
                   </h2>
                   <p className="text-sm text-zinc-600 leading-relaxed max-w-sm mx-auto">
                     Your details have been saved as a prototype user (<strong>{registeredUser.email}</strong>).
-                    The full Peace Tree platform is currently under development, so terminal access is not open yet.
+                    The full Peace Seeds platform is currently under development, so terminal access is not open yet.
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 text-sm text-emerald-950 font-medium leading-relaxed">
@@ -337,9 +338,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenSurvey }) => {
                   <span className="inline-block px-3 py-1 mb-3 rounded-lg bg-emerald-50 border border-emerald-100 text-[10px] font-black text-emerald-700 uppercase tracking-widest">
                     Prototype • Under Development
                   </span>
-                  <h2 className="text-3xl font-black tracking-tighter mb-2">Join Peace Tree</h2>
+                  <h2 className="text-3xl font-black tracking-tighter mb-2">Join Peace Seeds</h2>
                   <p className="text-zinc-500 text-sm font-medium leading-relaxed">
-                    Peace Tree is an informational prototype in development. Enter your email to register as a user and stay informed.
+                    Peace Seeds is an informational prototype in development. Enter your email to register as a user and stay informed.
                   </p>
                 </div>
 
@@ -412,8 +413,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenSurvey }) => {
         <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 pb-20 mb-10 border-b border-zinc-100">
           <div className="col-span-2">
             <div className="flex items-center gap-2 mb-8">
-              <div className="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white font-black text-xl">P</div>
-              <span className="font-black text-3xl tracking-tighter">Peace Tree</span>
+              <PeaceSeedsLogo className="w-10 h-10 rounded-xl" iconClassName="w-6 h-6" />
+              <span className="font-black text-3xl tracking-tighter">Peace Seeds</span>
             </div>
             <p className="text-zinc-500 text-lg max-w-md leading-relaxed">
               A prototype platform for non-cash, token-based reuse, repair, and responsible recycling of used and broken electronics.
@@ -439,7 +440,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenSurvey }) => {
           </div>
         </div>
         <div className="max-w-7xl mx-auto flex flex-col md:row justify-between items-center gap-6 text-zinc-400 text-[10px] font-black uppercase tracking-[0.2em]">
-          <p>© 2026 Peace Tree. All rights reserved.</p>
+          <p>© 2026 Peace Seeds. All rights reserved.</p>
           <div className="flex gap-8">
             <a href="#" className="hover:text-emerald-600 transition-colors">Twitter</a>
             <a href="#" className="hover:text-emerald-600 transition-colors">LinkedIn</a>
