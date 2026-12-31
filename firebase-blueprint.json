@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "SurveyResponse": {
+      "title": "SurveyResponse",
+      "description": "Anonymous academic research response to the Household Electronics Reuse and Recycling Survey (Rhine-Waal University of Applied Sciences).",
+      "type": "object",
+      "properties": {
+        "consent": { "type": "string", "enum": ["yes"], "description": "Participant informed consent." },
+        "q1Age": { "type": "integer", "description": "Age of respondent in years (18-120)." },
+        "q2LivesInNRW": { "type": "string", "enum": ["yes"], "description": "Confirms participant lives in North Rhine-Westphalia." },
+        "q3MarketplaceUse": { "type": "string", "maxLength": 64, "description": "Prior online marketplace usage." },
+        "q4UnusedItems": { "type": "array", "description": "Unused electronic items currently at home." },
+        "q4Other": { "type": "string", "maxLength": 200 },
+        "q5PastActions": { "type": "array", "description": "Actions taken in past 12 months." },
+        "q5Other": { "type": "string", "maxLength": 200 },
+        "q6PassingToIndividuals": { "type": "integer" },
+        "q6OfferingToBusinesses": { "type": "integer" },
+        "q6UsingRecyclingServices": { "type": "integer" },
+        "q7Motivations": { "type": "array", "description": "Up to three motivation factors." },
+        "q7Other": { "type": "string", "maxLength": 200 },
+        "q8Barriers": { "type": "array", "description": "Up to three barrier factors." },
+        "q8Other": { "type": "string", "maxLength": 200 },
+        "q9OwnIdea": { "type": "string", "maxLength": 1000 },
+        "q10OfferToIndividual": { "type": "array" },
+        "q10OfferToBusiness": { "type": "array" },
+        "q10UseRecyclingService": { "type": "array" },
+        "q10GiveOrDonate": { "type": "array" },
+        "q10KeepAtHome": { "type": "array" },
+        "q10Unsure": { "type": "array" },
+        "q11OfferToIndividual": { "type": "integer" },
+        "q11AcquireFromIndividual": { "type": "integer" },
+        "q11ContactBusiness": { "type": "integer" },
+        "q11FindRecyclingService": { "type": "integer" },
+        "q12AcquireInfo": { "type": "array", "description": "Up to three acquisition info items." },
+        "q12Other": { "type": "string", "maxLength": 200 },
+        "q13BusinessInfo": { "type": "array", "description": "Up to three business offering factors." },
+        "q13Other": { "type": "string", "maxLength": 200 },
+        "q14aUsefulFeatures": { "type": "array", "description": "Up to four useful platform features." },
+        "q14aOther": { "type": "string", "maxLength": 200 },
+        "q14bPointsUseful": { "type": "string", "maxLength": 64 },
+        "q15Wish": { "type": "string", "maxLength": 1000 },
+        "surveyVersion": { "type": "string", "maxLength": 20, "pattern": "^[a-zA-Z0-9._-]+$" },
+        "viewMode": { "type": "string", "enum": ["guided", "original"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "consent",
+        "q1Age",
+        "q2LivesInNRW",
+        "q3MarketplaceUse",
+        "q4UnusedItems",
+        "q4Other",
+        "q5PastActions",
+        "q5Other",
+        "q6PassingToIndividuals",
+        "q6OfferingToBusinesses",
+        "q6UsingRecyclingServices",
+        "q7Motivations",
+        "q7Other",
+        "q8Barriers",
+        "q8Other",
+        "q9OwnIdea",
+        "q10OfferToIndividual",
+        "q10OfferToBusiness",
+        "q10UseRecyclingService",
+        "q10GiveOrDonate",
+        "q10KeepAtHome",
+        "q10Unsure",
+        "q11OfferToIndividual",
+        "q11AcquireFromIndividual",
+        "q11ContactBusiness",
+        "q11FindRecyclingService",
+        "q12AcquireInfo",
+        "q12Other",
+        "q13BusinessInfo",
+        "q13Other",
+        "q14aUsefulFeatures",
+        "q14aOther",
+        "q14bPointsUseful",
+        "q15Wish",
+        "surveyVersion",
+        "viewMode",
+        "createdAt"
+      ]
+    },
+    "PrototypeUser": {
+      "title": "PrototypeUser",
+      "description": "Informational prototype signup stored with user role only; no terminal access granted. Strictly isolated PII readable only by verified researcher.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "username", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/surveyResponses/{responseId}": {
+      "schema": { "$ref": "#/entities/SurveyResponse" },
+      "description": "Immutable anonymous survey submissions. Public create-only with strict schema validation; read/list/delete restricted to verified researcher account."
+    },
+    "/prototypeUsers/{userId}": {
+      "schema": { "$ref": "#/entities/PrototypeUser" },
+      "description": "Informational prototype user signups (email + username). Public create-only with strict validation; PII read/list/delete restricted exclusively to verified researcher account."
+    }
+  }
+}

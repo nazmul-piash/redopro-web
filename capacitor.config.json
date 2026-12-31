@@ -1,6 +1,6 @@
 {
-  "appId": "com.redopro.app",
-  "appName": "Redo Pro",
+  "appId": "com.peacetree.app",
+  "appName": "Peace Tree",
   "webDir": "dist",
   "bundledWebRuntime": false,
   "server": {

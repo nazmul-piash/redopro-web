@@ -1,0 +1,255 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isResearcher() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'knhp2111@gmail.com';
+    }
+
+    function isStringBounded(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isLikert5(val) {
+      return val is int && val >= 1 && val <= 5;
+    }
+
+    function isBoundedStringList(val, maxLen, allowed) {
+      return val is list
+        && val.size() <= maxLen
+        && val.hasOnly(allowed)
+        && (val.size() == 0 || val[0] is string);
+    }
+
+    function isValidSurveyResponse(data) {
+      let requiredKeys = [
+        'consent',
+        'q1Age',
+        'q2LivesInNRW',
+        'q3MarketplaceUse',
+        'q4UnusedItems',
+        'q4Other',
+        'q5PastActions',
+        'q5Other',
+        'q6PassingToIndividuals',
+        'q6OfferingToBusinesses',
+        'q6UsingRecyclingServices',
+        'q7Motivations',
+        'q7Other',
+        'q8Barriers',
+        'q8Other',
+        'q9OwnIdea',
+        'q10OfferToIndividual',
+        'q10OfferToBusiness',
+        'q10UseRecyclingService',
+        'q10GiveOrDonate',
+        'q10KeepAtHome',
+        'q10Unsure',
+        'q11OfferToIndividual',
+        'q11AcquireFromIndividual',
+        'q11ContactBusiness',
+        'q11FindRecyclingService',
+        'q12AcquireInfo',
+        'q12Other',
+        'q13BusinessInfo',
+        'q13Other',
+        'q14aUsefulFeatures',
+        'q14aOther',
+        'q14bPointsUseful',
+        'q15Wish',
+        'surveyVersion',
+        'viewMode',
+        'createdAt'
+      ];
+
+      let q10Cols = [
+        'Fully working',
+        'Partly working / needs repair',
+        'Not working'
+      ];
+
+      return data.keys().hasAll(requiredKeys)
+        && data.keys().hasOnly(requiredKeys)
+        && data.consent == 'yes'
+        && data.q1Age is int && data.q1Age >= 1 && data.q1Age <= 120
+        && data.q2LivesInNRW == 'yes'
+        && isStringBounded(data.q3MarketplaceUse, 64)
+        && data.q3MarketplaceUse in [
+          'Yes, to buy only',
+          'Yes, to sell only',
+          'Yes, both to buy and sell',
+          'No'
+        ]
+        && isBoundedStringList(data.q4UnusedItems, 9, [
+          'Smartphones or mobile phones',
+          'Laptops, desktop computers or tablets',
+          'Printers or scanners',
+          'Televisions or monitors',
+          'Headphones, speakers or other audio devices',
+          'Small household electrical appliances',
+          'Large household electrical appliances',
+          'None'
+        ])
+        && isStringBounded(data.q4Other, 200)
+        && isBoundedStringList(data.q5PastActions, 11, [
+          'Kept them at home',
+          'Repaired them to continue using them',
+          'Sold them to another person',
+          'Sold them to a business or used a trade-in service',
+          'Gave them to friends, family or another person',
+          'Donated them to a charity or reuse organisation',
+          'Returned them to an electronics retailer',
+          'Took them to a recycling or collection facility',
+          'Disposed of them with general household waste',
+          'I did not have such items during this period'
+        ])
+        && isStringBounded(data.q5Other, 200)
+        && isLikert5(data.q6PassingToIndividuals)
+        && isLikert5(data.q6OfferingToBusinesses)
+        && isLikert5(data.q6UsingRecyclingServices)
+        && isBoundedStringList(data.q7Motivations, 3, [
+          'Receiving money for the item',
+          'Reducing electronic waste',
+          'Extending the useful life of the item',
+          'Helping another person who needs the item',
+          'Freeing up storage space at home',
+          'Having a convenient collection or handover option',
+          'Receiving points or other non-monetary rewards',
+          'None of these'
+        ])
+        && isStringBounded(data.q7Other, 200)
+        && isBoundedStringList(data.q8Barriers, 3, [
+          'Lack of information about available options',
+          'Too much time or effort required',
+          'Inconvenient transport or collection',
+          'Low or uncertain resale value',
+          'Difficulty finding interested people or businesses',
+          'Concerns about fraud or unreliable arrangements',
+          'Concerns about personal data remaining on devices',
+          'Keeping the device for possible future use',
+          'No significant difficulties'
+        ])
+        && isStringBounded(data.q8Other, 200)
+        && isStringBounded(data.q9OwnIdea, 1000)
+        && isBoundedStringList(data.q10OfferToIndividual, 3, q10Cols)
+        && isBoundedStringList(data.q10OfferToBusiness, 3, q10Cols)
+        && isBoundedStringList(data.q10UseRecyclingService, 3, q10Cols)
+        && isBoundedStringList(data.q10GiveOrDonate, 3, q10Cols)
+        && isBoundedStringList(data.q10KeepAtHome, 3, q10Cols)
+        && isBoundedStringList(data.q10Unsure, 3, q10Cols)
+        && isLikert5(data.q11OfferToIndividual)
+        && isLikert5(data.q11AcquireFromIndividual)
+        && isLikert5(data.q11ContactBusiness)
+        && isLikert5(data.q11FindRecyclingService)
+        && isBoundedStringList(data.q12AcquireInfo, 3, [
+          'Brand and model',
+          'Actual photographs of the item',
+          'Working condition and existing defects',
+          'Age of the item',
+          'User ratings or verification',
+          'Available accessories',
+          'Location of the person offering the item',
+          'Points required, if applicable',
+          'I would not consider acquiring used electronics'
+        ])
+        && isStringBounded(data.q12Other, 200)
+        && isBoundedStringList(data.q13BusinessInfo, 3, [
+          'Knowing whether the business accepts my device',
+          'Knowing what will happen to the item',
+          'Knowing that the business is legitimate',
+          'Clear contact information',
+          'Receiving a quick response',
+          'Convenient collection or drop-off arrangements',
+          'Information about removing personal data',
+          'I would not consider offering items to businesses'
+        ])
+        && isStringBounded(data.q13Other, 200)
+        && isBoundedStringList(data.q14aUsefulFeatures, 4, [
+          'Create a listing to offer an electronic item',
+          'Browse and search for available used items',
+          'Contact other users through the platform',
+          'Find professional businesses that accept used electronics',
+          'Find nearby electronics recycling points',
+          'Identify the type of device from an uploaded photograph using AI',
+          'Check and correct the AI identification',
+          'Receive suggestions for suitable reuse or recycling routes',
+          'Receive guidance on removing personal data',
+          'Use a points or reward system',
+          'Follow a simple step-by-step item submission process',
+          'None of these'
+        ])
+        && isStringBounded(data.q14aOther, 200)
+        && isStringBounded(data.q14bPointsUseful, 64)
+        && data.q14bPointsUseful in [
+          'Not at all useful',
+          'Slightly useful',
+          'Moderately useful',
+          'Very useful',
+          'Extremely useful',
+          'Not sure'
+        ]
+        && isStringBounded(data.q15Wish, 1000)
+        && isStringBounded(data.surveyVersion, 20)
+        && data.surveyVersion.matches('^[a-zA-Z0-9._-]+$')
+        && data.viewMode in ['guided', 'original']
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    function isValidPrototypeUser(data) {
+      let requiredKeys = ['email', 'username', 'role', 'createdAt'];
+      return data.keys().hasAll(requiredKeys)
+        && data.keys().hasOnly(requiredKeys)
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 254
+        && data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && data.username is string
+        && data.username.size() >= 1
+        && data.username.size() <= 80
+        && data.role == 'user'
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    match /surveyResponses/{responseId} {
+      // Anonymous public submission (questionnaire collects no PII), strictly validated
+      allow create: if isValidId(responseId) && isValidSurveyResponse(incoming());
+      // Only the verified researcher account can read, list, or delete submitted responses
+      allow get: if isValidId(responseId) && isResearcher();
+      allow list: if isResearcher();
+      // Survey responses are immutable once submitted
+      allow update: if false;
+      allow delete: if isValidId(responseId) && isResearcher();
+    }
+
+    match /prototypeUsers/{userId} {
+      // Informational prototype signup only (strictly validated; no terminal/role escalation)
+      allow create: if isValidId(userId) && isValidPrototypeUser(incoming());
+      // PII isolation: only the verified researcher account can read, list, or delete
+      allow get: if isValidId(userId) && isResearcher();
+      allow list: if isResearcher();
+      // Immutable signup records
+      allow update: if false;
+      allow delete: if isValidId(userId) && isResearcher();
+    }
+  }
+}

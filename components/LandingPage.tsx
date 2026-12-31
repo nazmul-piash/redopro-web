@@ -1,20 +1,28 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { 
-  LogIn, User, Truck, Search, MapPin, Heart, Share2,
-  Cpu, Laptop, Smartphone as Phone, Gamepad2, Headphones, Camera
+  LogIn, User, Search, MapPin, Heart, Share2, CheckCircle2, Loader2, ArrowRight,
+  Cpu, Laptop, Smartphone as Phone, Gamepad2, Headphones, Camera, ClipboardList
 } from 'lucide-react';
-import { Role } from '../types';
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
+import { db, OperationType, handleFirestoreError } from '../firebase';
 import { useApp } from '../store';
 
-export const LandingPage: React.FC = () => {
+interface LandingPageProps {
+  onOpenSurvey?: () => void;
+}
+
+const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+export const LandingPage: React.FC<LandingPageProps> = ({ onOpenSurvey }) => {
   const [email, setEmail] = useState('');
-  const [name, setName] = useState('');
-  const [role, setRole] = useState<Role>(Role.USER);
-  const [isLogin, setIsLogin] = useState(true);
+  const [username, setUsername] = useState('');
+  const [signupError, setSignupError] = useState<string | null>(null);
+  const [isSavingUser, setIsSavingUser] = useState(false);
+  const [registeredUser, setRegisteredUser] = useState<{ email: string; username: string } | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [userLocation, setUserLocation] = useState<{ city: string; lat: number; lng: number } | null>(null);
-  const { login, signup, marketplaceItems } = useApp();
+  const { marketplaceItems } = useApp();
 
   useEffect(() => {
     // Simulate location detection
@@ -35,16 +43,39 @@ export const LandingPage: React.FC = () => {
     }
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isLogin) {
-      if (email.trim()) {
-        login(email, role);
+    setSignupError(null);
+
+    const cleanEmail = email.trim().toLowerCase().slice(0, 254);
+    if (!EMAIL_PATTERN.test(cleanEmail)) {
+      setSignupError('Please enter a valid email address.');
+      return;
+    }
+
+    const fallbackUsername = cleanEmail.split('@')[0] || 'user';
+    const cleanUsername = (username.trim() || fallbackUsername).slice(0, 80);
+
+    setIsSavingUser(true);
+    try {
+      await addDoc(collection(db, 'prototypeUsers'), {
+        email: cleanEmail,
+        username: cleanUsername,
+        role: 'user',
+        createdAt: serverTimestamp(),
+      });
+      setRegisteredUser({ email: cleanEmail, username: cleanUsername });
+      setEmail('');
+      setUsername('');
+    } catch (err) {
+      setSignupError('Could not save your details right now. Please try again.');
+      try {
+        handleFirestoreError(err, OperationType.CREATE, 'prototypeUsers');
+      } catch {
+        // Error already logged with structured context
       }
-    } else {
-      if (email.trim() && name.trim()) {
-        signup(email, name, role);
-      }
+    } finally {
+      setIsSavingUser(false);
     }
   };
 
@@ -66,8 +97,8 @@ export const LandingPage: React.FC = () => {
       {/* Poshmark-style Header */}
       <nav className="fixed top-0 w-full z-50 bg-white border-b border-zinc-100 px-4 md:px-8 py-3 flex items-center gap-4 md:gap-8">
         <div className="flex items-center gap-2 flex-shrink-0 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-          <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-black">R</div>
-          <span className="font-black text-xl tracking-tighter hidden sm:block">Redo Pro</span>
+          <div className="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-black">P</div>
+          <span className="font-black text-xl tracking-tighter hidden sm:block">Peace Tree</span>
         </div>
 
         <div className="flex-1 max-w-2xl relative">
@@ -82,8 +113,14 @@ export const LandingPage: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-4 md:gap-6 flex-shrink-0">
+          {onOpenSurvey && (
+            <button onClick={onOpenSurvey} className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-800 transition-colors uppercase tracking-widest">
+              <ClipboardList className="w-4 h-4" />
+              <span className="hidden sm:inline">Survey</span>
+            </button>
+          )}
           <button onClick={scrollToLogin} className="text-sm font-bold text-zinc-600 hover:text-emerald-600 transition-colors uppercase tracking-widest hidden md:block">
-            Sell on Redo
+            Offer Used Tech
           </button>
           <div className="h-4 w-[1px] bg-zinc-200 hidden md:block" />
           <button onClick={scrollToLogin} className="text-sm font-bold text-zinc-900 hover:text-emerald-600 transition-colors uppercase tracking-widest">
@@ -113,20 +150,29 @@ export const LandingPage: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
+              <span className="inline-block px-3.5 py-1.5 mb-5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-black uppercase tracking-[0.18em]">
+                Prototype • In Development
+              </span>
               <h1 className="text-4xl md:text-7xl font-black text-white tracking-tighter leading-[0.9] mb-6">
-                THE LARGEST <br />
-                <span className="text-emerald-500 text-glow">E-WASTE</span> <br />
-                MARKETPLACE.
+                SMARTER <br />
+                <span className="text-emerald-500 text-glow">E-WASTE</span> REUSE <br />
+                AT YOUR DOOR.
               </h1>
               <p className="text-lg md:text-xl text-zinc-300 font-medium mb-8 max-w-lg">
-                Shop vintage tech, sell your old devices for tokens, and join the circular economy.
+                A non-cash, token-based prototype for used, repairable, and broken electronics—helping households, local businesses, and the environment.
               </p>
-              <div className="flex gap-4">
-                <button onClick={scrollToLogin} className="px-8 py-4 bg-emerald-600 text-white rounded-2xl font-black hover:bg-emerald-700 transition-all active:scale-95 shadow-xl shadow-emerald-900/40">
-                  SHOP NOW
+              <div className="flex flex-wrap gap-4">
+                <button
+                  onClick={onOpenSurvey || scrollToLogin}
+                  className="px-8 py-4 bg-emerald-600 text-white rounded-2xl font-black hover:bg-emerald-700 transition-all active:scale-95 shadow-xl shadow-emerald-900/40"
+                >
+                  TAKE THE SURVEY
                 </button>
-                <button onClick={scrollToLogin} className="px-8 py-4 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-2xl font-black hover:bg-white/20 transition-all active:scale-95">
-                  SELL ON REDO
+                <button
+                  onClick={scrollToLogin}
+                  className="px-8 py-4 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-2xl font-black hover:bg-white/20 transition-all active:scale-95"
+                >
+                  JOIN PROTOTYPE
                 </button>
               </div>
             </motion.div>
@@ -136,7 +182,7 @@ export const LandingPage: React.FC = () => {
 
       {/* Categories */}
       <section className="py-12 px-4 md:px-8 max-w-7xl mx-auto">
-        <h2 className="text-xs font-black text-zinc-400 uppercase tracking-[0.2em] mb-8">Shop by Category</h2>
+        <h2 className="text-xs font-black text-zinc-400 uppercase tracking-[0.2em] mb-8">Used &amp; Reusable Categories</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
           {categories.map((cat, i) => (
             <motion.div
@@ -155,17 +201,26 @@ export const LandingPage: React.FC = () => {
 
       {/* Marketplace Section */}
       <section id="marketplace" className="py-12 px-4 md:px-8 max-w-7xl mx-auto">
-        <div className="flex justify-between items-end mb-12">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-12">
           <div>
             <div className="flex items-center gap-2 text-emerald-600 font-bold text-sm uppercase tracking-widest mb-2">
               <MapPin className="w-4 h-4" />
-              <span>Nearby in {userLocation?.city || 'Your Area'}</span>
+              <span>Sample Preview • {userLocation?.city || 'Local Area'} • Tokens Only (No Cash)</span>
             </div>
-            <h2 className="text-4xl font-black tracking-tighter">TRENDING NEAR YOU</h2>
+            <h2 className="text-4xl font-black tracking-tighter">EXAMPLE REUSE LISTINGS</h2>
+            <p className="text-sm text-zinc-500 font-medium mt-2">
+              Placeholder items showing how used, repairable, or broken electronics can be exchanged for tokens instead of money.
+            </p>
           </div>
-          <button className="text-sm font-black text-emerald-600 hover:underline uppercase tracking-widest">
-            View All Marketplace
-          </button>
+          {onOpenSurvey && (
+            <button
+              type="button"
+              onClick={onOpenSurvey}
+              className="text-sm font-black text-emerald-600 hover:underline uppercase tracking-widest shrink-0"
+            >
+              Share Feedback
+            </button>
+          )}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -219,21 +274,21 @@ export const LandingPage: React.FC = () => {
         <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
           <div>
             <h2 className="text-5xl md:text-7xl font-black tracking-tighter leading-[0.9] mb-8">
-              JOIN THE <br />
-              <span className="text-emerald-600">RECYCLING</span> <br />
-              COMMUNITY.
+              SUPPORT <br />
+              <span className="text-emerald-600">SMARTER</span> <br />
+              REUSE.
             </h2>
             <p className="text-xl text-zinc-500 font-medium mb-12 leading-relaxed">
-              Create an account to start selling your old tech, earning tokens, and discovering unique vintage pieces.
+              Peace Tree is an early prototype helping people pass on used or broken electronics for tokens instead of cash—reducing waste and supporting local reuse and recycling.
             </p>
             <div className="grid grid-cols-2 gap-8">
               <div>
-                <div className="text-3xl font-black text-zinc-900 mb-1">50K+</div>
-                <div className="text-xs font-black text-zinc-400 uppercase tracking-widest">Active Users</div>
+                <div className="text-3xl font-black text-zinc-900 mb-1">0 € Cash</div>
+                <div className="text-xs font-black text-zinc-400 uppercase tracking-widest">Token-Based Exchange</div>
               </div>
               <div>
-                <div className="text-3xl font-black text-zinc-900 mb-1">120K+</div>
-                <div className="text-xs font-black text-zinc-400 uppercase tracking-widest">Items Recycled</div>
+                <div className="text-3xl font-black text-zinc-900 mb-1">Prototype</div>
+                <div className="text-xs font-black text-zinc-400 uppercase tracking-widest">In Active Development</div>
               </div>
             </div>
           </div>
@@ -244,79 +299,110 @@ export const LandingPage: React.FC = () => {
             viewport={{ once: true }}
             className="bg-white rounded-[48px] p-10 shadow-2xl shadow-zinc-200 border border-zinc-100"
           >
-            <div className="mb-10">
-              <h2 className="text-3xl font-black tracking-tighter mb-2">{isLogin ? 'Welcome Back' : 'Create Account'}</h2>
-              <p className="text-zinc-400 font-medium">{isLogin ? 'Enter your details to login' : 'Fill in the form to get started'}</p>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {!isLogin && (
+            {registeredUser ? (
+              <div className="text-center space-y-6 py-4">
+                <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-8 h-8" />
+                </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-zinc-400 uppercase tracking-widest ml-4">Full Name</label>
-                  <input 
-                    type="text" 
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="John Doe"
-                    className="w-full px-6 py-4 bg-zinc-50 border border-zinc-100 rounded-2xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all font-medium"
-                  />
+                  <p className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-600">
+                    Prototype Under Development
+                  </p>
+                  <h2 className="text-3xl font-black tracking-tighter text-zinc-900">
+                    Thank you, {registeredUser.username}!
+                  </h2>
+                  <p className="text-sm text-zinc-600 leading-relaxed max-w-sm mx-auto">
+                    Your details have been saved as a prototype user (<strong>{registeredUser.email}</strong>).
+                    The full Peace Tree platform is currently under development, so terminal access is not open yet.
+                  </p>
                 </div>
-              )}
-              
-              <div className="space-y-2">
-                <label className="text-[10px] font-black text-zinc-400 uppercase tracking-widest ml-4">Email Address</label>
-                <input 
-                  type="email" 
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@example.com"
-                  className="w-full px-6 py-4 bg-zinc-50 border border-zinc-100 rounded-2xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all font-medium"
-                />
+                <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 text-sm text-emerald-950 font-medium leading-relaxed">
+                  Your survey response will help us complete the prototype. Please take a few minutes to share your feedback.
+                </div>
+                {onOpenSurvey && (
+                  <button
+                    type="button"
+                    onClick={onOpenSurvey}
+                    className="w-full py-4 px-6 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black uppercase tracking-widest text-sm shadow-lg shadow-emerald-200 active:scale-95 transition-all flex items-center justify-center gap-2.5"
+                  >
+                    <ClipboardList className="w-5 h-5" />
+                    Take the Survey
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                )}
               </div>
+            ) : (
+              <>
+                <div className="mb-8">
+                  <span className="inline-block px-3 py-1 mb-3 rounded-lg bg-emerald-50 border border-emerald-100 text-[10px] font-black text-emerald-700 uppercase tracking-widest">
+                    Prototype • Under Development
+                  </span>
+                  <h2 className="text-3xl font-black tracking-tighter mb-2">Join Peace Tree</h2>
+                  <p className="text-zinc-500 text-sm font-medium leading-relaxed">
+                    Peace Tree is an informational prototype in development. Enter your email to register as a user and stay informed.
+                  </p>
+                </div>
 
-              <div className="space-y-4">
-                <label className="text-[10px] font-black text-zinc-400 uppercase tracking-widest ml-4">Select Your Role</label>
-                <div className="grid grid-cols-2 gap-3">
-                  {[
-                    { id: Role.USER, label: 'User', icon: User },
-                    { id: Role.COLLECTOR, label: 'Collector', icon: Truck },
-                  ].map((r) => (
-                    <button
-                      key={r.id}
+                {signupError && (
+                  <div className="mb-5 px-4 py-3 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+                    {signupError}
+                  </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black text-zinc-400 uppercase tracking-widest ml-4">Email Address</label>
+                    <input 
+                      type="email" 
+                      required
+                      maxLength={254}
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="name@example.com"
+                      className="w-full px-6 py-4 bg-zinc-50 border border-zinc-100 rounded-2xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all font-medium"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black text-zinc-400 uppercase tracking-widest ml-4">Username (Optional)</label>
+                    <input 
+                      type="text" 
+                      maxLength={80}
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      placeholder="e.g. alex_nrw"
+                      className="w-full px-6 py-4 bg-zinc-50 border border-zinc-100 rounded-2xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all font-medium"
+                    />
+                  </div>
+
+                  <div className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-zinc-50 border border-zinc-100 text-xs text-zinc-500 font-medium">
+                    <User className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Registered as a <strong className="text-zinc-800">User</strong> (informational prototype signup only).</span>
+                  </div>
+
+                  <button 
+                    type="submit"
+                    disabled={isSavingUser}
+                    className="w-full py-5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white rounded-2xl font-black uppercase tracking-widest text-sm shadow-lg shadow-emerald-200 active:scale-95 transition-all flex items-center justify-center gap-3"
+                  >
+                    {isSavingUser ? <Loader2 className="w-5 h-5 animate-spin" /> : <LogIn className="w-5 h-5" />}
+                    {isSavingUser ? 'Saving…' : 'Sign Up as User'}
+                  </button>
+                </form>
+
+                {onOpenSurvey && (
+                  <div className="mt-6 text-center">
+                    <button 
                       type="button"
-                      onClick={() => setRole(r.id)}
-                      className={`flex flex-col items-center justify-center p-4 rounded-2xl border-2 transition-all ${
-                        role === r.id 
-                          ? 'border-emerald-600 bg-emerald-50 text-emerald-700' 
-                          : 'border-zinc-100 bg-white text-zinc-400 grayscale hover:grayscale-0'
-                      }`}
+                      onClick={onOpenSurvey}
+                      className="text-xs font-bold text-emerald-700 uppercase tracking-widest hover:underline transition-colors"
                     >
-                      <r.icon className="w-6 h-6 mb-2" />
-                      <span className="text-[10px] font-black uppercase tracking-tighter">{r.label}</span>
+                      Or take the research survey directly →
                     </button>
-                  ))}
-                </div>
-              </div>
-
-              <button 
-                type="submit"
-                className="w-full py-5 bg-emerald-600 text-white rounded-2xl font-black uppercase tracking-widest text-sm shadow-lg shadow-emerald-200 active:scale-95 transition-all flex items-center justify-center gap-3"
-              >
-                <LogIn className="w-5 h-5" />
-                {isLogin ? 'Enter Terminal' : 'Join Redo Pro'}
-              </button>
-            </form>
-
-            <div className="mt-8 text-center">
-              <button 
-                onClick={() => setIsLogin(!isLogin)}
-                className="text-xs font-bold text-zinc-400 uppercase tracking-widest hover:text-emerald-600 transition-colors"
-              >
-                {isLogin ? "Don't have an account? Sign Up" : "Already have an account? Login"}
-              </button>
-            </div>
+                  </div>
+                )}
+              </>
+            )}
           </motion.div>
         </div>
       </section>
@@ -326,11 +412,11 @@ export const LandingPage: React.FC = () => {
         <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 pb-20 mb-10 border-b border-zinc-100">
           <div className="col-span-2">
             <div className="flex items-center gap-2 mb-8">
-              <div className="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white font-black text-xl">R</div>
-              <span className="font-black text-3xl tracking-tighter">Redo Pro</span>
+              <div className="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white font-black text-xl">P</div>
+              <span className="font-black text-3xl tracking-tighter">Peace Tree</span>
             </div>
             <p className="text-zinc-500 text-lg max-w-md leading-relaxed">
-              The world's first AI-powered e-waste marketplace. Shop, sell, and recycle with confidence.
+              A prototype platform for non-cash, token-based reuse, repair, and responsible recycling of used and broken electronics.
             </p>
           </div>
           <div>
@@ -353,7 +439,7 @@ export const LandingPage: React.FC = () => {
           </div>
         </div>
         <div className="max-w-7xl mx-auto flex flex-col md:row justify-between items-center gap-6 text-zinc-400 text-[10px] font-black uppercase tracking-[0.2em]">
-          <p>© 2026 Redo Pro. All rights reserved.</p>
+          <p>© 2026 Peace Tree. All rights reserved.</p>
           <div className="flex gap-8">
             <a href="#" className="hover:text-emerald-600 transition-colors">Twitter</a>
             <a href="#" className="hover:text-emerald-600 transition-colors">LinkedIn</a>

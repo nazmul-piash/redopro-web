@@ -1,6 +1,6 @@
 {
-  "name": "Redo Pro web site ",
-  "description": "AI-Powered E-Waste Recycling & Pickup Management Marketplace",
+  "name": "Peace Tree",
+  "description": "Peace Tree — Electronic Waste Reuse, Recycling & Prototype Research Platform",
   "requestFramePermissions": [
     "camera",
     "geolocation"

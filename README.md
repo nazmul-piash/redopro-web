@@ -1,8 +1,8 @@
-# Redo Pro: AI E-Waste Recycling
+# Peace Tree: E-Waste Reuse & Recycling
 
-Redo Pro is a high-performance, AI-driven mobile application designed to manage electronic waste recycling through neural classification and optimized logistics.
+Peace Tree is a prototype platform and mobile application designed to support electronic waste reuse, recycling, and optimized logistics.
 
-## 📱 Mobile Deployment
+## 📱 Mobile Deployment.
 This project is built using **React**, **TypeScript**, and **Vite**, and is wrapped into a native mobile application using **Capacitor**. To install this on a physical device, please refer to the following documentation:
 
 1. **[NATIVE_BUILD_GUIDE.md](./NATIVE_BUILD_GUIDE.md)**: Technical instructions for developers using Android Studio or Xcode.

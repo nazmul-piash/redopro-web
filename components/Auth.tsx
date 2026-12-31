@@ -36,9 +36,9 @@ export const Auth: React.FC<AuthProps> = ({ onBack }) => {
 
         <div className="flex flex-col items-center mb-10 mt-4">
           <div className="w-20 h-20 bg-emerald-600 rounded-[24px] flex items-center justify-center text-white font-black text-4xl shadow-xl shadow-emerald-200 rotate-[-6deg] mb-6">
-            R
+            P
           </div>
-          <h1 className="text-3xl font-black text-zinc-900 tracking-tighter">Redo Pro</h1>
+          <h1 className="text-3xl font-black text-zinc-900 tracking-tighter">Peace Tree</h1>
           <p className="text-zinc-400 font-medium text-sm mt-2">The Future of E-Waste Management</p>
         </div>
 
