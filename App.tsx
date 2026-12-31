@@ -6,6 +6,7 @@ import { UserDashboard, CollectorDashboard } from './components/Dashboards';
 import { SurveyPopupModal } from './components/SurveyPopupModal';
 import { SurveyPage } from './components/SurveyPage';
 import { PeaceSeedsLogo } from './components/PeaceSeedsLogo';
+import { ResearchPrivacyBanner, SurveyPrivacyModal } from './components/ResearchPrivacyBanner';
 import { LogOut, ClipboardList } from 'lucide-react';
 
 // API key check temporarily disabled for the prototype web page.
@@ -13,6 +14,7 @@ import { LogOut, ClipboardList } from 'lucide-react';
 const MainApp: React.FC = () => {
   const { currentUser, logout } = useApp();
   const [showSurveyPage, setShowSurveyPage] = useState(false);
+  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [showSurveyPopup, setShowSurveyPopup] = useState(() => {
     try {
       return localStorage.getItem('peace_seeds_survey_completed') !== 'true';
@@ -37,21 +39,44 @@ const MainApp: React.FC = () => {
 
   if (showSurveyPage) {
     return (
-      <SurveyPage
-        onBack={() => setShowSurveyPage(false)}
-        onComplete={handleSurveyComplete}
-      />
+      <>
+        <SurveyPage
+          onBack={() => setShowSurveyPage(false)}
+          onComplete={handleSurveyComplete}
+        />
+        <ResearchPrivacyBanner
+          context="survey"
+          onOpenPolicy={() => setShowPrivacyModal(true)}
+        />
+        <SurveyPrivacyModal
+          isOpen={showPrivacyModal}
+          onClose={() => setShowPrivacyModal(false)}
+          context="survey"
+        />
+      </>
     );
   }
 
   if (!currentUser) {
     return (
       <>
-        <LandingPage onOpenSurvey={handleOpenSurvey} />
+        <LandingPage
+          onOpenSurvey={handleOpenSurvey}
+          onOpenPrivacy={() => setShowPrivacyModal(true)}
+        />
         <SurveyPopupModal
           isOpen={showSurveyPopup}
           onStartSurvey={handleOpenSurvey}
           onDismiss={() => setShowSurveyPopup(false)}
+        />
+        <ResearchPrivacyBanner
+          context="site"
+          onOpenPolicy={() => setShowPrivacyModal(true)}
+        />
+        <SurveyPrivacyModal
+          isOpen={showPrivacyModal}
+          onClose={() => setShowPrivacyModal(false)}
+          context="site"
         />
       </>
     );
@@ -98,6 +123,15 @@ const MainApp: React.FC = () => {
           {currentUser.role === Role.USER && <UserDashboard />}
           {currentUser.role === Role.COLLECTOR && <CollectorDashboard />}
         </main>
+        <ResearchPrivacyBanner
+          context="site"
+          onOpenPolicy={() => setShowPrivacyModal(true)}
+        />
+        <SurveyPrivacyModal
+          isOpen={showPrivacyModal}
+          onClose={() => setShowPrivacyModal(false)}
+          context="site"
+        />
       </div>
     </div>
   );

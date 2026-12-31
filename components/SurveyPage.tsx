@@ -71,7 +71,7 @@ type StoredSurveyRow = SurveyDocumentPayload & {
 
 export const SurveyPage: React.FC<SurveyPageProps> = ({ onBack, onComplete }) => {
   const [form, setForm] = useState<SurveyFormState>(INITIAL_SURVEY_STATE);
-  const [viewMode, setViewMode] = useState<'guided' | 'original'>('guided');
+  const [viewMode, setViewMode] = useState<'guided' | 'original'>('original');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
@@ -569,20 +569,8 @@ export const SurveyPage: React.FC<SurveyPageProps> = ({ onBack, onComplete }) =>
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Mode Switch: Guided Peace Seeds style vs Original PDF look */}
+            {/* Mode Switch: Original PDF look first, Guided Peace Seeds style second */}
             <div className="inline-flex bg-zinc-100 p-1 rounded-xl border border-zinc-200">
-              <button
-                type="button"
-                onClick={() => setViewMode('guided')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
-                  viewMode === 'guided'
-                    ? 'bg-white text-emerald-700 shadow-sm'
-                    : 'text-zinc-500 hover:text-zinc-800'
-                }`}
-              >
-                <LayoutList className="w-3.5 h-3.5" />
-                Guided View
-              </button>
               <button
                 type="button"
                 onClick={() => setViewMode('original')}
@@ -594,6 +582,18 @@ export const SurveyPage: React.FC<SurveyPageProps> = ({ onBack, onComplete }) =>
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 Original PDF Layout
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('guided')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                  viewMode === 'guided'
+                    ? 'bg-white text-emerald-700 shadow-sm'
+                    : 'text-zinc-500 hover:text-zinc-800'
+                }`}
+              >
+                <LayoutList className="w-3.5 h-3.5" />
+                Guided View
               </button>
             </div>
 

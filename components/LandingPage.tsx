@@ -11,11 +11,12 @@ import { PeaceSeedsLogo } from './PeaceSeedsLogo';
 
 interface LandingPageProps {
   onOpenSurvey?: () => void;
+  onOpenPrivacy?: () => void;
 }
 
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
-export const LandingPage: React.FC<LandingPageProps> = ({ onOpenSurvey }) => {
+export const LandingPage: React.FC<LandingPageProps> = ({ onOpenSurvey, onOpenPrivacy }) => {
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
   const [signupError, setSignupError] = useState<string | null>(null);
@@ -434,7 +435,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenSurvey }) => {
             <ul className="space-y-4 text-zinc-600 font-bold text-sm uppercase tracking-widest">
               <li><a href="#" className="hover:text-emerald-600 transition-colors">About Us</a></li>
               <li><a href="#" className="hover:text-emerald-600 transition-colors">Sustainability</a></li>
-              <li><a href="#" className="hover:text-emerald-600 transition-colors">Privacy Policy</a></li>
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenPrivacy}
+                  className="hover:text-emerald-600 transition-colors uppercase tracking-widest"
+                >
+                  Privacy Policy
+                </button>
+              </li>
               <li><a href="#" className="hover:text-emerald-600 transition-colors">Terms</a></li>
             </ul>
           </div>
