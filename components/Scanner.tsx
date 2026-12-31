@@ -19,15 +19,9 @@ export const Scanner: React.FC<ScannerProps> = ({ onClose }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { addItem } = useApp();
 
-  const startCamera = async () => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-      }
-    } catch {
-      setError('Camera access denied. Please check permissions.');
-    }
+  const startCamera = () => {
+    // Camera permission request temporarily disabled for the prototype phase.
+    setError('Camera scanner is temporarily paused while the prototype is under development.');
   };
 
   const captureImage = () => {

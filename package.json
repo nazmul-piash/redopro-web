@@ -21,7 +21,6 @@
     "@capacitor/preferences": "^6.0.4",
     "@firebase/eslint-plugin-security-rules": "^0.0.2",
     "@google/genai": "^1.34.0",
-    "@supabase/supabase-js": "^2.100.0",
     "firebase": "^13.5.1",
     "lucide-react": "^0.577.0",
     "motion": "^12.36.0",

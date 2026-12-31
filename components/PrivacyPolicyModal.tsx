@@ -1,6 +1,4 @@
 import React, { useState } from 'react';
-import { Camera } from '@capacitor/camera';
-import { Geolocation } from '@capacitor/geolocation';
 
 interface PrivacyPolicyModalProps {
   onAccept: () => void;
@@ -12,32 +10,8 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ onAccept
 
   if (!isOpen) return null;
 
-  const handleAccept = async () => {
-    // Request permissions sequence
-    try {
-      // We don't strictly need to fail if these are denied, but we should ask.
-      // In a web context, these might not trigger immediately or might be handled by the browser.
-      // We just initiate the request here as per user requirement "ask for... access".
-      
-      // Camera (often includes Microphone permission in some contexts, or we can ask separately if needed)
-      // Capacitor Camera plugin handles camera permissions.
-      try {
-        await Camera.requestPermissions();
-      } catch (e) {
-        console.warn("Camera permission request failed or dismissed", e);
-      }
-
-      // Location
-      try {
-        await Geolocation.requestPermissions();
-      } catch (e) {
-        console.warn("Location permission request failed or dismissed", e);
-      }
-
-    } catch (e) {
-      console.error("Permission sequence error", e);
-    }
-
+  const handleAccept = () => {
+    // Camera and location permission requests temporarily disabled for the prototype phase.
     setIsClosing(true);
     setTimeout(() => {
       onAccept();

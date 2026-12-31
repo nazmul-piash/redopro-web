@@ -14,19 +14,8 @@ export const MapSearch: React.FC = () => {
 
     setLoading(true);
     try {
-      // Try to get location first
-      let lat, lng;
-      try {
-        const pos = await new Promise<GeolocationPosition>((resolve, reject) => {
-          navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 5000 });
-        });
-        lat = pos.coords.latitude;
-        lng = pos.coords.longitude;
-      } catch {
-        console.warn("Location access denied or timed out");
-      }
-
-      const data = await findRecyclingCenters(query, lat, lng);
+      // Location permission request temporarily disabled for the prototype phase.
+      const data = await findRecyclingCenters(query);
       setResult(data);
     } catch (err) {
       console.error(err);

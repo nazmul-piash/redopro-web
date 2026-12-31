@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { 
   LogIn, User, Search, MapPin, Heart, Share2, CheckCircle2, Loader2, ArrowRight,
@@ -23,27 +23,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenSurvey, onOpenPr
   const [isSavingUser, setIsSavingUser] = useState(false);
   const [registeredUser, setRegisteredUser] = useState<{ email: string; username: string } | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [userLocation, setUserLocation] = useState<{ city: string; lat: number; lng: number } | null>(null);
+  const [userLocation] = useState<{ city: string; lat: number; lng: number } | null>(null);
   const { marketplaceItems } = useApp();
 
-  useEffect(() => {
-    // Simulate location detection
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          // In a real app, we'd reverse geocode this. For now, mock it.
-          setUserLocation({
-            city: 'San Francisco',
-            lat: position.coords.latitude,
-            lng: position.coords.longitude
-          });
-        },
-        () => {
-          setUserLocation({ city: 'New York', lat: 40.7128, lng: -74.0060 });
-        }
-      );
-    }
-  }, []);
+  // Location permission request temporarily disabled for the prototype phase.
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

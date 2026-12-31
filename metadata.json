@@ -1,8 +1,5 @@
 {
   "name": "Peace Seeds",
   "description": "Peace Seeds — Electronic Waste Reuse, Recycling & Prototype Research Platform",
-  "requestFramePermissions": [
-    "camera",
-    "geolocation"
-  ]
+  "requestFramePermissions": []
 }
